@@ -1,31 +1,61 @@
-Q1: Cloud computing is usually pay as you go: rent computing resources when needed. Owning servers means paying upfront and maintaining them yourself.
+## Part 1: Cloud Concepts
 
-Q2: Vertical scaling means upgrading one machine; horizontal scaling means adding machines. The viral app and split-up data pipeline call for horizontal scaling. The faster-GPU model job calls for vertical scaling.
+### Question 1
 
-Q3 classifications: Gmail — SaaS; Azure Virtual Machines — IaaS; AWS S3 — IaaS storage; GitHub Codespaces — PaaS; Snowflake — managed data platform, often classified as SaaS; Supabase — BaaS. In your definitions, focus on how much infrastructure the provider manages versus what you manage.
+Cloud computing uses a pay-as-you-go model: you rent computing resources when you need them and pay for what you use. With your own servers, you pay upfront to buy and maintain hardware, even when it is underused.
 
-Q4: Managed data platforms handle much of the setup and operation for data work. You gain convenience and built-in features; you give up some control and may become more tied to that provider.
+### Question 2
 
-Q5: A common case is a steady, predictable workload where owning and operating your own servers could cost less than paying cloud fees over time. Check whether this matches the lesson’s specific example.
+**Vertical scaling** means giving one machine more power, such as more memory or a faster processor. **Horizontal scaling** means adding more machines to share the work. I might scale vertically to speed up a single, memory-heavy task, and horizontally to serve more users by adding app servers.
 
+- **Viral web app:** Horizontal scaling—add more app instances to handle the increased traffic.
+- **Slow model training:** Vertical scaling—use a more powerful machine with a faster GPU and more RAM.
+- **Pipeline processing 10,000 files:** Horizontal scaling—split the files across multiple machines.
 
+### Question 3
 
-Cloud Landscape
-1. Hyperscalers
-- AWS: Offers a very broad range of cloud services and is used by organizations from startups to large enterprises.
-- Microsoft Azure: Works well with Microsoft tools and hybrid environments, so many large businesses use it.
-- Google Cloud: Strong in data analytics, AI, and Kubernetes, which can suit data-focused organizations.
-2. Azure to Supabase
+- **Gmail — SaaS:** You use Google’s finished email application without managing its servers.
+- **Azure Virtual Machines — IaaS:** Azure provides virtual computers, while you manage their operating systems and applications.
+- **AWS S3 — IaaS (storage):** It provides cloud-based object storage; you manage your files and how your app accesses them.
+- **GitHub Codespaces — PaaS:** GitHub provides a hosted coding environment, so you can focus on your code.
+- **Snowflake — PaaS:** It provides a managed data platform, so you use its data tools without managing the underlying servers.
+- **Supabase — BaaS:** It bundles backend services such as a Postgres database, authentication, storage, and APIs. 
 
-I couldn’t open the lesson, so I can’t confirm the three specific reasons it gives. Check those points in the lesson before submitting. The switch may relate to Supabase being easier to set up, bundling services such as a database and authentication, or being a better fit for the course’s needs.
+**IaaS** provides basic computing infrastructure, such as virtual machines. The developer manages the operating system, software, and data; Azure Virtual Machines is an example.
 
-For my own project, I’d compare tools based on what the project needs, how hard they are to set up, and their cost—not choose by brand alone.
+**PaaS** provides a managed platform for building or running software. The developer manages the application and its data, while the provider handles much of the underlying infrastructure; GitHub Codespaces is an example.
 
-3. Service categories
-1. Object storage: AWS S3 can store and retrieve image files.
-2. GPU compute: An AWS EC2 GPU instance can run a training job, then shut down.
-3. Serverless compute: AWS Lambda can run API code in response to requests and scale with demand.
-4. LLM API: The OpenAI API accepts structured input and returns a text response.
-4. Example stack
+**SaaS** is a complete application accessed online. The provider manages the application and infrastructure, while the user manages their account and settings; Gmail is an example.
 
-I’d build a bike commute dashboard, store uploaded CSV files in AWS S3, and use Supabase for the app’s database and user accounts. Using one provider can simplify billing and setup, but I might give up a service that better fits a particular part of the project and become more dependent on that provider.
+### Question 4
+
+A managed data platform such as Snowflake provides ready-to-use data tools and handles much of the setup and maintenance. Using AWS or GCP directly gives you more control over the individual services, but you take on more configuration and management. A managed platform can save time, while a direct cloud setup may offer more flexibility and choice.
+
+### Question 5
+
+The cloud may not be the best choice for a steady workload if you already have suitable hardware and can run it more cheaply yourself. The best choice depends on the workload and the costs of operating it.
+
+## Part 2: Cloud Landscape
+
+### Question 1
+
+- **AWS:** It offers a broad range of cloud services, making it a common choice for organizations with varied infrastructure needs.
+- **Microsoft Azure:** It works well for organizations already using Microsoft tools or needing to connect cloud systems with existing infrastructure.
+- **Google Cloud Platform (GCP):** It is known for data and machine-learning services, which can suit organizations with analytics-heavy workloads.
+
+### Question 2
+
+The course’s three reasons for moving from Azure to Supabase are specific to the lesson, and I couldn’t verify them because the lesson page wouldn’t load. **Add one sentence for each reason from your notes.**
+
+**Reflection:** I should compare cloud tools based on my project’s needs, cost, ease of setup, and the services I actually plan to use.
+
+### Question 3
+
+1. **Object storage — Amazon S3:** Store the image files in a bucket and retrieve them by filename.
+2. **GPU compute — Amazon EC2:** Run a GPU instance for the training job, then shut it down.
+3. **Serverless compute — AWS Lambda:** Host API functions that scale with incoming requests.
+4. **LLM API — OpenAI API:** Send structured input to a language model and receive a text response.
+
+### Question 4
+
+For a weather-data project, I could collect weather data with a Python script, store it in Supabase, and use AWS Lambda to run the script on a schedule. Using one provider could make setup and account management simpler, but I might give up a service that better fits a particular part of the project.
