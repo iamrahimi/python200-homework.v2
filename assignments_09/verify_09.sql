@@ -23,7 +23,7 @@ WHERE temperature_2m_max IS NULL
 -- 0
 
 
--- Reflection: The CSV export shows 366 rows, from 2023-01-01 through
+-- Reflection: The table shows 366 rows, from 2023-01-01 through
 -- 2026-12-11, with no NULL values in the four weather columns. These results
 -- should match the Python verification output if it was run against the same
 -- table state. The 2023 API load contributes 365 daily records; the extra
