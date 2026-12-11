@@ -45,7 +45,10 @@ The cloud may not be the best choice for a steady workload if you already have s
 
 ### Question 2
 
-The course’s three reasons for moving from Azure to Supabase are specific to the lesson, and I couldn’t verify them because the lesson page wouldn’t load. **Add one sentence for each reason from your notes.**
+1. Access: Supabase is easier for students to start using because they can create their own accounts quickly, while Azure may require an organization invitation and setup that can delay access.
+2. Learning value: Supabase uses a relational database, so students practice working with tables, queries, and structured data—skills that apply to many data jobs. Azure Blob Storage mainly stores files.
+3. Pipeline clarity: Supabase lets students keep the pipeline’s raw and enriched data in related tables, making it easier to inspect each stage and find problems.
+Reflection: I think Supabase is a good choice for this course because it lets students spend more time learning data concepts and building the pipeline, with less time spent on account setup. The skills learned can also transfer to other databases and cloud platforms.
 
 **Reflection:** I should compare cloud tools based on my project’s needs, cost, ease of setup, and the services I actually plan to use.
 
