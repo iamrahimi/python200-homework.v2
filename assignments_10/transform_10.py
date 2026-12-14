@@ -265,10 +265,21 @@ if __name__ == "__main__":
 
 
 # --- Step 5: Review the LLM summaries ---
-# After running the flow, review several summaries. Pick one accurate summary
-# and one weak summary, then explain whether the weak one may have come from an
-# unusual weather combination, a low-confidence prediction, or the LLM failing
-# to follow its instructions. Add your specific examples here after the run.
+# Strong example (2023-01-09): the classifier predicted skip (good_for_running
+# is false; probability of good conditions is about 0.00013). The LLM wrote,
+# "It is not a good day for running due to the 9.3 mm of precipitation and high
+# wind speed of 30.8 km/h." This is accurate: the raw row has 9.3 mm of
+# precipitation and 30.8 km/h maximum wind.
+#
+# Weak example (2023-01-05): the classifier predicted skip (good_for_running is
+# false; probability of good conditions is about 0.03472). The LLM wrote,
+# "It is not a good day for running due to the likelihood of rain and high wind
+# speed." The wind explanation is supported by the 32.1 km/h measurement, but
+# the raw precipitation total is only 2.9 mm, so claiming a likelihood of rain
+# is not well supported by the supplied daily total. The model likely predicted
+# skip because the wind exceeded its 30 km/h threshold; the LLM instead focused
+# on a loosely described rain explanation. This may reflect the LLM turning a
+# daily precipitation amount into a forecast-like claim that was not provided.
 
 
 # --- Step 8: Reflection ---
@@ -284,7 +295,3 @@ if __name__ == "__main__":
 # processing time, and API rate limits because the pipeline sends one request
 # per record. Incremental processing reduces repeat work, and batching or
 # controlled parallel requests with caching could help manage cost and latency.
-
-
-
-
