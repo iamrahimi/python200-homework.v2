@@ -1,5 +1,7 @@
 """Incrementally classify and enrich raw weather records."""
 
+# Video link: https://youtu.be/2ZV3JTBTQZQ 
+
 from __future__ import annotations
 
 import os
@@ -282,3 +284,7 @@ if __name__ == "__main__":
 # processing time, and API rate limits because the pipeline sends one request
 # per record. Incremental processing reduces repeat work, and batching or
 # controlled parallel requests with caching could help manage cost and latency.
+
+
+
+
