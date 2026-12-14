@@ -13,8 +13,7 @@ ORDER BY wr.date;
 -- Paste the actual SQL Editor result summary here after running Query 1.
 
 -- After transform:
--- Expected unmatched rows: 0
--- Paste the actual SQL Editor result summary here after running Query 1 again.
+-- Actual result: 0 rows returned (no raw dates are missing enrichment).
 
 
 -- Query 2: Good vs. not good for running
