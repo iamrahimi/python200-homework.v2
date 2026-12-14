@@ -19,20 +19,20 @@ SELECT
     ) AS good_for_running_percentage
 FROM weather_enriched;
 
--- Query result from the provided weather_enriched export:
--- total_rows = 366
--- most_recent_enriched_at = 2026-12-14 20:04:45.686905+00
--- good_for_running_percentage = 66.7
+-- Query result from the latest weather_enriched export:
+-- total_rows = 365
+-- most_recent_enriched_at = 2026-12-14 22:43:46.692152+00
+-- good_for_running_percentage = 66.6
 
 -- Interpretation:
--- The latest raw loaded_at is 2026-12-11 23:09:20.922217+00, before the
--- pipeline's December 14 enriched_at timestamp, so the raw rows were originally
--- loaded before this run. The upsert did not refresh loaded_at for existing
--- dates; DEFAULT now() is applied when a row is inserted. All 366 enriched
--- rows have enriched_at = 2026-12-14 20:04:45.686905+00 (12:04:45 PM Pacific),
--- matching the enrichment export from the run completed on December 14.
--- The identical enriched_at values indicate those rows were enriched together;
--- dates skipped by the incremental transform would retain an older timestamp.
--- 66.7% of the enriched rows were classified as good for running. That seems
+-- The latest raw loaded_at is 2026-12-11 23:09:20.922217+00, before this
+-- December 14 run. load_raw upserted 365 existing dates, so loaded_at stayed
+-- at its insertion time; DEFAULT now() does not refresh it on conflict. The
+-- latest enriched_at is 2026-12-14 22:43:46.692152+00 (2:43:46 PM Pacific),
+-- matching this run's load_enriched step. The transform found no existing
+-- enriched dates and loaded 365 records. The raw table has 366 rows because
+-- it includes a Week 9 test row outside the 2023 extract; the transform has
+-- now been changed to read all raw rows so that pending row can be enriched.
+-- 66.6% of the enriched rows were classified as good for running. That seems
 -- plausible for Seattle under this model's mild-temperature, low-rain, and
 -- lower-wind thresholds: suitable days are common, though not every day.
