@@ -143,19 +143,16 @@ def make_user_message(record: dict) -> str:
 
 
 @task
-def transform(raw_records: list[dict]) -> list[dict]:
-    """Incrementally classify unprocessed dates and add LLM recommendations."""
-    if not raw_records:
-        print("No raw records to transform.")
-        return []
-
+def transform() -> list[dict]:
+    """Classify unprocessed rows from the full raw table and add recommendations."""
     client = get_supabase_client()
+    raw_records = fetch_all_rows(client, TABLE_RAW, "*")
     enriched_rows = fetch_all_rows(client, TABLE_ENRICHED, "date")
     enriched_dates = {row["date"] for row in enriched_rows}
     records = [row for row in raw_records if row["date"] not in enriched_dates]
     print(
-        f"Raw records: {len(raw_records)}; already enriched: {len(enriched_dates)}; "
-        f"to process: {len(records)}."
+        f"Raw table records: {len(raw_records)}; already enriched: "
+        f"{len(enriched_dates)}; to process: {len(records)}."
     )
     if not records:
         return []
@@ -237,7 +234,7 @@ def load_enriched(records: list[dict]) -> None:
 def weather_pipeline() -> None:
     records = extract()
     load_raw(records)
-    enriched_records = transform(records)
+    enriched_records = transform()
     load_enriched(enriched_records)
     print("Weather ETL pipeline completed.")
 
