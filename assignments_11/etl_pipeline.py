@@ -1,5 +1,7 @@
 """Full Seattle weather extract, load, classify, enrich, and load flow."""
 
+# Video link: https://youtu.be/2ZV3JTBTQZQ 
+
 from __future__ import annotations
 
 import importlib.util
